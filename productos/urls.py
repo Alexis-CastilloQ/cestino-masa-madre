@@ -5,6 +5,9 @@ from . import api_views, views
 urlpatterns = [
     path("", views.index, name="index"),
     path("productos/", views.productos, name="productos"),
+    path("api/login/", api_views.api_login, name="api_login"),
+    path("api/logout/", api_views.api_logout, name="api_logout"),
+    path("api/pedidos/lista/", api_views.api_pedidos, name="api_pedidos"),
     # API móvil
     path("api/productos/", api_views.api_productos, name="api_productos"),
     path("api/pedidos/", api_views.api_crear_pedido, name="api_crear_pedido"),
