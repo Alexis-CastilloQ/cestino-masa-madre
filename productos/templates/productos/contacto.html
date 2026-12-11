@@ -1,0 +1,53 @@
+{% extends 'productos/base.html' %}
+{% block title %}Contacto - Cestino Masa Madre{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <div class="container">
+        <h1>Contáctanos</h1>
+        <p>¿Tienes dudas, quieres hacer un pedido especial o vender nuestros panes en tu local? Escríbenos.</p>
+    </div>
+</section>
+<div class="scallop-divider"></div>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6>WhatsApp</h6>
+            <p class="mb-3" style="color: var(--ink-soft);">Para pedidos y consultas rápidas.</p>
+            <a href="https://wa.me/56922517865" target="_blank" rel="noopener" class="btn btn-cestino">
+                +56 9 2251 7865
+            </a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6>Correo electrónico</h6>
+            <p class="mb-3" style="color: var(--ink-soft);">Para consultas más formales.</p>
+            <a href="mailto:contacto@cestino.cl" class="btn btn-outline-cestino">contacto@cestino.cl</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6>Instagram</h6>
+            <p class="mb-3" style="color: var(--ink-soft);">Novedades, productos y detrás de cámara.</p>
+            <a href="https://www.instagram.com/cestinomasamadre/" target="_blank" rel="noopener"
+               class="btn btn-outline-cestino">@cestinomasamadre</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="stat-card text-start">
+            <p class="mb-2">
+                ¿Quieres comprar al detalle en nuestros puntos de venta?
+                <a href="{% url 'puntos_venta' %}">Míralos aquí.</a>
+            </p>
+            <p class="mb-0">¿Te gustaría vender nuestros panes en tu local? ¡Hablemos por WhatsApp!</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

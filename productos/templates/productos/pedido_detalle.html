@@ -1,0 +1,57 @@
+{% extends 'productos/base.html' %}
+{% load precios %}
+{% block title %}Pedido #{{ pedido.id }} - Cestino Masa Madre{% endblock %}
+
+{% block content %}
+<a href="{% url 'mis_pedidos' %}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Volver a mis pedidos</a>
+<h2>Pedido #{{ pedido.id }}</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">Fecha</dt>
+    <dd class="col-sm-9">{{ pedido.fecha|date:"d/m/Y H:i" }}</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9"><span class="badge bg-secondary">{{ pedido.get_estado_display }}</span></dd>
+
+    <dt class="col-sm-3">Forma de entrega</dt>
+    <dd class="col-sm-9">
+        {{ pedido.get_tipo_entrega_display }}
+        {% if pedido.tipo_entrega == "despacho" %} — {{ pedido.get_zona_despacho_display }}{% endif %}
+    </dd>
+
+    {% if pedido.tipo_entrega == "despacho" %}
+        <dt class="col-sm-3">Dirección de despacho</dt>
+        <dd class="col-sm-9">{{ pedido.direccion }}</dd>
+    {% endif %}
+
+    <dt class="col-sm-3">Teléfono</dt>
+    <dd class="col-sm-9">{{ pedido.telefono }}</dd>
+</dl>
+
+<div class="table-responsive">
+<table class="table bg-white">
+    <thead>
+        <tr><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr>
+    </thead>
+    <tbody>
+        {% for detalle in pedido.detalles.all %}
+        <tr>
+            <td>{{ detalle.nombre_producto }}</td>
+            <td>{{ detalle.cantidad }}</td>
+            <td>${{ detalle.precio_unitario|clp }}</td>
+            <td>${{ detalle.subtotal|clp }}</td>
+        </tr>
+        {% endfor %}
+        {% if pedido.costo_despacho %}
+        <tr>
+            <td colspan="3" class="text-end">Despacho</td>
+            <td>${{ pedido.costo_despacho|clp }}</td>
+        </tr>
+        {% endif %}
+    </tbody>
+    <tfoot>
+        <tr><th colspan="3" class="text-end">Total</th><th>${{ pedido.total|clp }} CLP</th></tr>
+    </tfoot>
+</table>
+</div>
+{% endblock %}

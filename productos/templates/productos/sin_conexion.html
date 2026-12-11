@@ -1,0 +1,9 @@
+{% extends 'productos/base.html' %}
+{% block title %}Sin conexión - Cestino Masa Madre{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h2>Sin conexión</h2>
+    <p class="lead">No se pudo conectar con Cestino Masa Madre. Revisa tu conexión a internet e inténtalo de nuevo.</p>
+    <button class="btn btn-primary" onclick="location.reload()">Reintentar</button>
+</div>
+{% endblock %}

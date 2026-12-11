@@ -1,0 +1,40 @@
+{% extends 'productos/base.html' %}
+{% block title %}Puntos de Venta - Cestino Masa Madre{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <div class="container">
+        <h1>Puntos de venta</h1>
+        <p>Encuéntranos también en nuestro punto de venta al detalle.</p>
+    </div>
+</section>
+<div class="scallop-divider"></div>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="ratio ratio-4x3" style="border: 1px solid var(--line); border-radius: 4px; overflow: hidden;">
+            <iframe
+                src="https://maps-api-ssl.google.com/maps?hl=es&ll=-33.45729,-70.59007&output=embed&q=Sta.+Julia+201,+7760124+%C3%91u%C3%B1oa,+Regi%C3%B3n+Metropolitana,+Chile&z=16"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;"
+                title="Mapa - El Carrito de Ñuñoa"></iframe>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="stat-card text-start h-100">
+            <h5 class="display-font mb-3">El Carrito de Ñuñoa</h5>
+            <p class="mb-2"><strong>Dirección:</strong> Santa Julia 201, Ñuñoa</p>
+            <p class="mb-2"><strong>Horarios de verano:</strong> lunes a viernes de 18:00 a 20:00</p>
+            <p class="mb-4"><strong>Contacto:</strong> <a href="https://wa.me/56922517865" target="_blank" rel="noopener">+56 9 2251 7865</a></p>
+
+            <hr style="border-color: var(--line);">
+
+            <p class="mb-2 mt-3">¿Tienes un local y te gustaría vender nuestros panes?</p>
+            <a href="https://wa.me/56922517865" target="_blank" rel="noopener" class="btn btn-cestino">
+                Postula tu punto de venta
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

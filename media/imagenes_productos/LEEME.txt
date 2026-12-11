@@ -1,0 +1,38 @@
+CÓMO REEMPLAZAR LAS FOTOS DE LOS PRODUCTOS
+============================================
+
+Esta carpeta tiene 12 archivos .jpg, uno por producto. 11 son fotos reales
+(panes de molde y las cuatro ciabattas) y 1 sigue siendo un cartel "Foto pendiente"
+(Masa de Pizza Pre Horneada). Cuando tengas la foto real de un producto, solo tienes que
+reemplazar su archivo correspondiente, respetando el mismo nombre:
+
+  producto_pan_molde_integral.jpg                -> Pan Molde Integral
+  producto_pan_molde_integral_multisemillas.jpg  -> Pan Molde Integral Multisemillas
+  producto_pan_molde_integral_nueces.jpg         -> Pan Molde Integral Nueces
+  producto_pan_blanco.jpg                        -> Pan Blanco
+  producto_pan_blanco_multisemillas.jpg          -> Pan Blanco Multisemillas
+  producto_pan_blanco_nueces.jpg                 -> Pan Blanco Nueces
+  producto_pan_blanco_cranberry_nueces.jpg       -> Pan Blanco Cranberry Nueces
+  producto_ciabatta_blanca.jpg                   -> Ciabatta Blanca
+  producto_ciabatta_multisemillas.jpg            -> Ciabatta Multisemillas
+  producto_ciabatta_ajo_mozzarella.jpg           -> Ciabatta Ajo Mozzarella
+  producto_ciabatta_pesto_tomate_queso.jpg       -> Ciabatta Pesto Tomate Queso
+  producto_masa_pizza_pre_horneada.jpg           -> Masa de Pizza Pre Horneada
+
+PASO A PASO (sin tocar código)
+-------------------------------
+1. Consigue la foto del producto (foto propia, o de un banco de imágenes
+   gratuito como unsplash.com, pexels.com o pixabay.com).
+2. Bórrala o reemplaza el archivo de esta carpeta que corresponda a ese
+   producto (usando el mismo nombre de la lista de arriba). Puede ser
+   .jpg, .jpeg o .png; si cambias la extensión, avísale a quien mantenga
+   el proyecto para actualizar seed_datos.py.
+3. Listo — al recargar el catálogo en el navegador ya se ve la foto
+   nueva. No hace falta reiniciar el servidor ni volver a correr
+   seed_datos.
+
+ALTERNATIVA: DESDE EL PANEL DE ADMINISTRACIÓN
+-----------------------------------------------
+También puedes subir la foto sin tocar archivos a mano:
+Panel admin (/panel/productos/) > Editar el producto > elegir el
+archivo de imagen > Guardar. Hace exactamente lo mismo por detrás.

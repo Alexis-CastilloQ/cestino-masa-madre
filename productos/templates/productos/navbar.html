@@ -1,0 +1,52 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-cestino">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'index' %}">
+            <span class="brand-mark">✺</span> Cestino Masa Madre
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                style="border-color: #5c4530;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'quienes_somos' %}">Quiénes somos</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'puntos_venta' %}">Puntos de venta</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contacto' %}">Contacto</a></li>
+            </ul>
+            <ul class="navbar-nav align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'carrito' %}">
+                        Carrito
+                        {% if carrito_cantidad %}<span class="cart-count">{{ carrito_cantidad }}</span>{% endif %}
+                    </a>
+                </li>
+                {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-cestino">
+                            <li><a class="dropdown-item" href="{% url 'mis_pedidos' %}">Mis pedidos</a></li>
+                            {% if user.is_staff %}
+                                <li><a class="dropdown-item" href="{% url 'panel_admin' %}">Panel admin</a></li>
+                            {% endif %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item">Cerrar sesión</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Iniciar sesión</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Registrarse</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

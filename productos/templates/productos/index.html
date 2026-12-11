@@ -1,0 +1,113 @@
+{% extends 'productos/base.html' %}
+{% load precios %}
+{% block title %}Catálogo - Cestino Masa Madre{% endblock %}
+
+{% block hero %}
+<section class="hero">
+    <div class="container">
+        <h1>Pan de fermentación lenta, horneado cada mañana en el barrio.</h1>
+        <p>Masa madre, bollería y pastelería artesanal. Encarga en línea y retira o recibe tu pedido el mismo día.</p>
+        <a href="#catalogo" class="btn btn-cestino">Ver el catálogo</a>
+    </div>
+</section>
+<div class="scallop-divider"></div>
+{% endblock %}
+
+{% block content %}
+<div id="catalogo">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <h2 class="mb-0">Nuestros productos</h2>
+        <form method="get" action="{% url 'index' %}" class="catalogo-search">
+            {% if categoria_seleccionada %}
+                <input type="hidden" name="categoria" value="{{ categoria_seleccionada }}">
+            {% endif %}
+            <input type="search" name="q" placeholder="Buscar productos..." value="{{ busqueda|default:'' }}">
+            <button type="submit" aria-label="Buscar">🔍</button>
+        </form>
+    </div>
+
+    <div class="categoria-pills">
+        <a href="{% url 'index' %}" class="categoria-pill {% if not categoria_seleccionada %}activa{% endif %}">
+            Todas
+        </a>
+        {% for categoria in categorias %}
+            <a href="?categoria={{ categoria.id }}"
+               class="categoria-pill {% if categoria_seleccionada == categoria.id %}activa{% endif %}">
+                {{ categoria.nombre }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if busqueda %}
+        <p class="text-muted">Resultados para "<strong>{{ busqueda }}</strong>"</p>
+    {% endif %}
+
+    <div class="row g-4">
+        {% for producto in productos %}
+        <div class="col-sm-6 col-lg-4">
+            <div class="producto-card">
+                <div class="producto-imagen-wrap">
+                    {% if producto.imagen %}
+                        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                    {% endif %}
+                    {% if producto.sin_stock %}
+                        <span class="etiqueta-tag etiqueta-sin-stock">Sin stock</span>
+                    {% elif producto.stock_bajo %}
+                        <span class="etiqueta-tag etiqueta-stock-bajo">¡Últimas {{ producto.stock }}!</span>
+                    {% endif %}
+                    {% if not producto.sin_stock %}
+                        <span class="precio-stamp">${{ producto.precio|clp }}</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ producto.nombre }}</h5>
+                    <p class="card-text">{{ producto.descripcion|truncatewords:14 }}</p>
+
+                    {% if producto.sin_stock %}
+                        <p class="fw-bold mb-2">${{ producto.precio|clp }} CLP</p>
+                        <button class="btn btn-outline-cestino" disabled>No disponible</button>
+                    {% else %}
+                        <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="d-flex gap-2">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <input type="number" name="cantidad" value="1" min="1" max="{{ producto.stock }}"
+                                   class="form-control form-control-sm" style="width: 70px;">
+                            <button type="submit" class="btn btn-cestino">Agregar</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p>No hay productos disponibles con ese filtro.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block full_width %}
+<div class="scallop-divider flip"></div>
+<section class="testimonios">
+    <div class="container">
+        <h2 class="text-center mb-4">Lo que dicen de nosotros</h2>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="testimonio-card">
+                    <p class="testimonio-texto">
+                        "Deliciosos… he probado todas las variedades de integrales y la masa
+                        para pizza, son geniales. Lo mejor es que puedo encargarlos y así
+                        aseguro mi pan. ❤️❤️❤️"
+                    </p>
+                    <p class="testimonio-autor">— @claupooc, Instagram</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="testimonio-card">
+                    <p class="testimonio-texto">"¡Son demasiado ricos!!!!!!"</p>
+                    <p class="testimonio-autor">— @paulagalilea, Instagram</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'productos/base.html' %}
+{% load precios %}
+{% block title %}Mis pedidos - Cestino Masa Madre{% endblock %}
+
+{% block content %}
+<h2>Mis pedidos</h2>
+
+{% if pedidos %}
+<div class="table-responsive">
+<table class="table bg-white align-middle">
+    <thead>
+        <tr>
+            <th>N° pedido</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pedido in pedidos %}
+        <tr>
+            <td>#{{ pedido.id }}</td>
+            <td>{{ pedido.fecha|date:"d/m/Y H:i" }}</td>
+            <td>${{ pedido.total|clp }}</td>
+            <td><span class="badge bg-secondary">{{ pedido.get_estado_display }}</span></td>
+            <td><a href="{% url 'pedido_detalle' pedido.id %}" class="btn btn-sm btn-outline-secondary">Ver detalle</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+    <p>Todavía no has realizado pedidos.</p>
+    <a href="{% url 'index' %}" class="btn btn-cestino">Ir al catálogo</a>
+{% endif %}
+{% endblock %}

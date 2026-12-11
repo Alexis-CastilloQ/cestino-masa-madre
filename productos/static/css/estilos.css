@@ -1,0 +1,617 @@
+/* ============================================================
+   Cestino Masa Madre — sistema de diseño
+   Paleta: masa horneada (ink), harina (paper), trigo (gold),
+   mermelada (jam) y albahaca (olive). Tipografía: Fraunces
+   (titulares, con carácter artesanal) + Work Sans (texto/UI).
+   ============================================================ */
+
+:root {
+    --ink: #2b1b12;
+    --ink-soft: #4a3423;
+    --paper: #f7efdd;
+    --paper-deep: #efe3c8;
+    --line: #d8c9a8;
+    --gold: #c99a2e;
+    --gold-deep: #a97f22;
+    --jam: #7a2436;
+    --jam-deep: #5e1b29;
+    --olive: #5f6b3d;
+
+    --font-display: "Fraunces", "Georgia", serif;
+    --font-body: "Work Sans", "Segoe UI", sans-serif;
+
+    --radius-card: 4px;
+    --shadow-card: 0 1px 0 rgba(43, 27, 18, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+h1, h2, h3, h4, h5, .display-font {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+}
+
+a {
+    color: var(--jam);
+}
+
+a:hover {
+    color: var(--jam-deep);
+}
+
+main.container {
+    max-width: 1140px;
+}
+
+/* ---------------- Navbar ---------------- */
+
+.navbar-cestino {
+    background-color: var(--ink);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 3px solid var(--gold);
+}
+
+.navbar-cestino .navbar-brand {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--paper) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-cestino .brand-mark {
+    color: var(--gold);
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.navbar-cestino .nav-link {
+    color: #e7dcc4 !important;
+    font-size: 0.95rem;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+}
+
+.navbar-cestino .nav-link:hover {
+    color: var(--paper) !important;
+}
+
+.cart-count {
+    background-color: var(--gold);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.72rem;
+    border-radius: 999px;
+    padding: 0.1rem 0.45rem;
+    margin-left: 0.3rem;
+}
+
+.dropdown-cestino {
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    min-width: 180px;
+}
+
+.dropdown-cestino .dropdown-item {
+    color: var(--ink);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+}
+
+.dropdown-cestino .dropdown-item:hover,
+.dropdown-cestino .dropdown-item:focus {
+    background-color: var(--paper-deep);
+    color: var(--ink);
+}
+
+/* ---------------- Buscador del catálogo ---------------- */
+
+.catalogo-search {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.4rem 0.3rem 1rem;
+}
+
+.catalogo-search input[type="search"] {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ink);
+    width: 200px;
+}
+
+.catalogo-search button {
+    border: none;
+    background-color: var(--paper-deep);
+    border-radius: 999px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* ---------------- Testimonios ---------------- */
+
+.testimonios {
+    background-color: var(--ink);
+    padding: 3rem 0;
+    margin-top: -1px;
+}
+
+.testimonios h2 {
+    color: var(--paper);
+}
+
+.testimonio-card {
+    background-color: var(--ink-soft);
+    border: 1px solid #5c4530;
+    border-radius: 4px;
+    padding: 1.8rem;
+    height: 100%;
+    position: relative;
+}
+
+.testimonio-texto {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.testimonio-autor {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: 0;
+}
+
+/* ---------------- Scalloped divider (motivo de la marca) ---------------- */
+
+.scallop-divider {
+    height: 22px;
+    background-image: radial-gradient(circle at 11px 0, transparent 12px, var(--ink) 12.5px);
+    background-size: 22px 22px;
+    background-repeat: repeat-x;
+    background-position: top;
+}
+
+.scallop-divider.flip {
+    transform: rotate(180deg);
+}
+
+/* ---------------- Hero ---------------- */
+
+.hero {
+    background-color: var(--ink);
+    color: var(--paper);
+    padding: 3.2rem 0 2.6rem;
+}
+
+.hero h1 {
+    color: var(--paper);
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    max-width: 15ch;
+    margin-bottom: 0.9rem;
+}
+
+.hero p {
+    color: #d8c9a8;
+    font-size: 1.1rem;
+    max-width: 46ch;
+    margin-bottom: 1.5rem;
+}
+
+.hero .btn-cestino {
+    font-size: 1rem;
+}
+
+/* ---------------- Botones ---------------- */
+
+.btn-cestino {
+    background-color: var(--jam);
+    border: 1px solid var(--jam);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.5rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-cestino:hover {
+    background-color: var(--jam-deep);
+    border-color: var(--jam-deep);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-outline-cestino {
+    background-color: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.5rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.btn-outline-cestino:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+/* ---------------- Filtro de categorías (pills) ---------------- */
+
+.categoria-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.categoria-pill {
+    display: inline-block;
+    padding: 0.4rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background-color: #fff;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.12s ease;
+}
+
+.categoria-pill:hover {
+    border-color: var(--gold);
+    color: var(--ink);
+}
+
+.categoria-pill.activa {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+}
+
+/* ---------------- Tarjeta de producto ---------------- */
+
+.producto-card {
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: visible;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px -12px rgba(43, 27, 18, 0.35);
+}
+
+.producto-card:hover .precio-stamp {
+    transform: rotate(0deg);
+}
+
+.producto-imagen-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.producto-card img {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.precio-stamp {
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    background-color: var(--gold);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 50%;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.05;
+    transform: rotate(-6deg);
+    box-shadow: 0 3px 8px rgba(43, 27, 18, 0.25);
+    transition: transform 0.15s ease;
+}
+
+.precio-stamp small {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.6rem;
+}
+
+.etiqueta-tag {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    padding: 0.25rem 0.7rem 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    border-radius: 0 4px 4px 0;
+}
+
+.etiqueta-sin-stock {
+    background-color: var(--jam);
+}
+
+.etiqueta-stock-bajo {
+    background-color: var(--gold-deep);
+}
+
+.producto-card .card-body {
+    padding: 1.1rem 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.producto-card .card-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+}
+
+.producto-card .card-text {
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+}
+
+.producto-card form {
+    margin-top: auto;
+}
+
+.producto-card input[type="number"] {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+}
+
+/* ---------------- Alertas de stock (panel admin) ---------------- */
+
+.alerta-stock-bajo {
+    background-color: #f6e6c4 !important;
+    border-left: 4px solid var(--gold-deep);
+}
+
+.alerta-sin-stock {
+    background-color: #f1d9dc !important;
+    border-left: 4px solid var(--jam);
+}
+
+.badge-sin-stock, .badge-stock-bajo {
+    font-weight: 600;
+    font-size: 0.72rem;
+    padding: 0.35em 0.65em;
+    border-radius: 4px;
+}
+
+.badge-sin-stock {
+    background-color: var(--jam) !important;
+}
+
+.badge-stock-bajo {
+    background-color: var(--gold-deep) !important;
+    color: var(--ink) !important;
+}
+
+/* ---------------- Tarjetas de panel / estadísticas ---------------- */
+
+.stat-card {
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 1.4rem;
+    text-align: center;
+}
+
+.stat-card h6 {
+    text-transform: none;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+}
+
+.stat-card h3 {
+    font-size: 2.2rem;
+    margin-bottom: 0.4rem;
+}
+
+/* ---------------- Formularios ---------------- */
+
+.form-control, .form-select {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 0.55rem 0.85rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 154, 46, 0.2);
+}
+
+label.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+}
+
+/* ---------------- Selector de retiro / despacho (checkout) ---------------- */
+
+.entrega-opciones {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.entrega-opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.6rem 1rem;
+    background-color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    flex: 1 1 180px;
+}
+
+.entrega-opcion:has(input:checked) {
+    border-color: var(--gold);
+    background-color: var(--paper-deep);
+}
+
+/* ---------------- Tablas ---------------- */
+
+.table {
+    background-color: #fff;
+    border: 1px solid var(--line);
+}
+
+.table thead th {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+    border-bottom: 2px solid var(--line);
+    background-color: var(--paper-deep);
+}
+
+.table td, .table th {
+    border-color: var(--line);
+    vertical-align: middle;
+}
+
+/* ---------------- Cards genéricas (panel admin, resumen checkout) ---------------- */
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+}
+
+.list-group-item.active {
+    background-color: var(--ink);
+    border-color: var(--ink);
+}
+
+/* ---------------- Footer ---------------- */
+
+footer.footer-cestino {
+    background-color: var(--ink);
+    color: #cbb896;
+    text-align: center;
+    padding: 1.6rem 0;
+}
+
+footer.footer-cestino p {
+    margin-bottom: 0.2rem;
+    font-size: 0.88rem;
+}
+
+footer.footer-cestino .footer-brand {
+    font-family: var(--font-display);
+    color: var(--paper);
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+}
+
+footer.footer-cestino a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer.footer-cestino a:hover {
+    color: var(--paper);
+}
+
+/* ---------------- Alertas de mensajes (Django messages) ---------------- */
+
+.alert {
+    border-radius: var(--radius-card);
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background-color: #e5ebd9;
+    border-color: var(--olive);
+    color: #3d4527;
+}
+
+.alert-danger {
+    background-color: #f1d9dc;
+    border-color: var(--jam);
+    color: var(--jam-deep);
+}
+
+.alert-warning {
+    background-color: #f6e6c4;
+    border-color: var(--gold-deep);
+    color: #5a4212;
+}
+
+.alert-info {
+    background-color: #e4e9dd;
+    border-color: var(--olive);
+    color: #3d4527;
+}
+
+/* Ícono del menú en móvil: claro sobre la barra oscura */
+.navbar-toggler-icon {
+    filter: invert(1) brightness(1.6);
+}
+.navbar-toggler {
+    border-color: rgba(247, 239, 221, 0.55) !important;
+}
