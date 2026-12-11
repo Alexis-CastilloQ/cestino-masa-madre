@@ -1,5 +1,6 @@
 import json
 from decimal import Decimal
+from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.db import transaction
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -55,6 +56,14 @@ def api_crear_pedido(request):
         if not direccion:
             return JsonResponse({"error": "Dirección obligatoria para despacho"}, status=400)
 
+    User = get_user_model()
+    usuario_id = payload.get("usuario_id")
+    usuario_obj = (
+        request.user
+        if request.user.is_authenticated
+        else (User.objects.filter(pk=usuario_id).first() if usuario_id else None)
+    )
+
     try:
         with transaction.atomic():
             cantidades_por_id = {}
@@ -87,7 +96,7 @@ def api_crear_pedido(request):
 
             costo_despacho = Decimal(Pedido.COSTO_DESPACHO) if tipo_entrega == "despacho" else Decimal("0")
             pedido = Pedido.objects.create(
-                usuario=request.user if request.user.is_authenticated else None,
+                usuario=usuario_obj,
                 nombre_cliente=nombre_cliente,
                 email_cliente=email_cliente,
                 telefono=telefono,
@@ -122,3 +131,81 @@ def api_crear_pedido(request):
         )
     except ValueError:
         return JsonResponse({"error": "Cantidad inválida"}, status=400)
+
+
+@csrf_exempt
+@require_POST
+def api_login(request):
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"error": "JSON inválido"}, status=400)
+
+    username = (payload.get("username") or "").strip()
+    password = payload.get("password") or ""
+
+    if not username or not password:
+        return JsonResponse({"error": "Ingresa usuario y contraseña"}, status=400)
+
+    user = authenticate(request, username=username, password=password)
+    if user is None:
+        return JsonResponse({"error": "Credenciales incorrectas"}, status=401)
+
+    login(request, user)
+    return JsonResponse({
+        "ok": True,
+        "usuario": {
+            "id": user.id,
+            "username": user.username,
+            "email": user.email or "",
+            "nombre_completo": user.get_full_name() or user.username,
+            "is_staff": user.is_staff,
+        },
+    })
+
+
+@csrf_exempt
+@require_POST
+def api_logout(request):
+    logout(request)
+    return JsonResponse({"ok": True})
+
+
+@require_GET
+def api_pedidos(request):
+    usuario_id = request.GET.get("usuario_id")
+    telefono = (request.GET.get("telefono") or "").strip()
+
+    if request.user.is_authenticated:
+        qs = Pedido.objects.filter(usuario=request.user)
+    elif usuario_id:
+        qs = Pedido.objects.filter(usuario_id=usuario_id)
+    elif telefono:
+        qs = Pedido.objects.filter(telefono=telefono)
+    else:
+        return JsonResponse({"pedidos": []})
+
+    qs = qs.prefetch_related("detalles")[:30]
+    pedidos_data = []
+    for p in qs:
+        pedidos_data.append({
+            "id": p.id,
+            "estado": p.estado,
+            "estado_display": p.get_estado_display(),
+            "tipo_entrega": p.tipo_entrega,
+            "tipo_entrega_display": p.get_tipo_entrega_display(),
+            "nombre_cliente": p.nombre_cliente,
+            "telefono": p.telefono,
+            "total": float(p.total),
+            "fecha": p.fecha.strftime("%d/%m/%Y %H:%M"),
+            "items": [
+                {
+                    "nombre": d.nombre_producto,
+                    "cantidad": d.cantidad,
+                    "subtotal": float(d.subtotal()),
+                }
+                for d in p.detalles.all()
+            ],
+        })
+
+    return JsonResponse({"pedidos": pedidos_data})
